@@ -2,6 +2,14 @@ name: Build Cowabunga Lite Windows (CN)
 
 on:
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release 版本号标签（例如 v1.0.2-cn，留空则自动按日期生成）'
+        required: false
+        default: 'v1.0.2-cn'
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -11,35 +19,121 @@ jobs:
       - name: Checkout 代码
         uses: actions/checkout@v4
 
-      - name: 安装 Qt 6 (MSVC)
+      - name: 安装 Qt 6 (MinGW)
+        id: install-qt
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.6.3'
-          arch: 'win64_msvc2019_64'
+          host: 'windows'
+          target: 'desktop'
+          arch: 'win64_mingw'
+          tools: 'tools_mingw90,qt.tools.win64_mingw1120'
+
+      - name: 配置 MinGW 环境变量
+        shell: pwsh
+        run: |
+          $qtDir = $env:Qt6_DIR
+          Write-Host "Qt6_DIR: $qtDir"
+          $qtRoot = (Resolve-Path "$qtDir\..\..\..").Path
+          $mingwBin = Get-ChildItem -Path "$qtRoot\Tools" -Directory -Filter "mingw*" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($mingwBin) {
+            $binPath = Join-Path $mingwBin.FullName "bin"
+            Write-Host "Found MinGW bin: $binPath"
+            Add-Content -Path $env:GITHUB_PATH -Value $binPath
+          } else {
+            Write-Error "未找到 MinGW 工具链目录"
+            exit 1
+          }
+
+      - name: 补全 libimobiledevice 依赖 DLL 和 EXE
+        shell: pwsh
+        run: |
+          if (!(Test-Path "dll\libimobiledevice-1.0.dll")) {
+            Write-Host "仓库中缺少 dll/libimobiledevice-1.0.dll，正在从官方 1.0.2 Release 自动提取依赖..."
+            $headers = @{ "User-Agent" = "GitHub-Actions" }
+            $release = Invoke-RestMethod -Uri "https://api.github.com/repos/Avangelista/CowabungaLiteWindows/releases/tags/1.0.2" -Headers $headers
+            $asset = $release.assets | Where-Object { $_.name -like "*.zip" } | Select-Object -First 1
+            if (!$asset) {
+              Write-Error "无法在官方 1.0.2 Release 中找到 zip 资源"
+              exit 1
+            }
+            Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "official_release.zip"
+            Expand-Archive -Path "official_release.zip" -DestinationPath "official_release" -Force
+            New-Item -ItemType Directory -Force -Path "dll", "exe" | Out-Null
+            Get-ChildItem -Path "official_release" -Recurse -Filter "*.dll" | Where-Object {
+              $_.Name -notlike "Qt6*" -and
+              $_.Name -notlike "libgcc*" -and
+              $_.Name -notlike "libstdc++*" -and
+              $_.Name -notlike "libwinpthread*" -and
+              $_.Name -notlike "D3Dcompiler*" -and
+              $_.Name -notlike "opengl32sw*"
+            } | Copy-Item -Destination "dll\" -Force
+            Get-ChildItem -Path "official_release" -Recurse -Filter "*.exe" | Where-Object {
+              $_.Name -ne "CowabungaLite.exe"
+            } | Copy-Item -Destination "exe\" -Force
+            Remove-Item -Path "official_release.zip", "official_release" -Recurse -Force
+            Write-Host "依赖提取完成！"
+          } else {
+            Write-Host "仓库已包含 libimobiledevice-1.0.dll，跳过提取。"
+          }
 
       - name: 配置 CMake
-        shell: cmd
+        shell: pwsh
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
-          cmake -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release
+          cmake -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++
 
       - name: 编译项目
-        shell: cmd
+        shell: pwsh
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           cmake --build build --config Release
 
       - name: 打包依赖与资源文件
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path dist
-          Copy-Item "build\*.exe" -Destination "dist\"
-          if (Test-Path "exe") { Copy-Item "exe" -Destination "dist\exe" -Recurse }
-          if (Test-Path "files") { Copy-Item "files" -Destination "dist\files" -Recurse }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item "build\CowabungaLite.exe" -Destination "dist\" -Force
+          # 复制 build 目录中已拷贝的第三方 dll 与辅助 exe
+          Get-ChildItem -Path "build" -Filter "*.dll" | Copy-Item -Destination "dist\" -Force
+          Get-ChildItem -Path "build" -Filter "*.exe" | Where-Object { $_.Name -ne "CowabungaLite.exe" } | Copy-Item -Destination "dist\" -Force
+          # 复制运行所需资源目录
+          foreach ($dir in @("files", "restore", "restore-deepclean")) {
+            if (Test-Path "build\$dir") {
+              Copy-Item "build\$dir" -Destination "dist\$dir" -Recurse -Force
+            } elseif (Test-Path $dir) {
+              Copy-Item $dir -Destination "dist\$dir" -Recurse -Force
+            }
+          }
+          # 自动补全 Qt6 及 MinGW 运行库
           windeployqt --release --no-translations dist\CowabungaLite.exe
+          # 压缩为成品 zip
+          Compress-Archive -Path "dist\*" -DestinationPath "CowabungaLite-Windows-CN.zip" -Force
 
-      - name: 上传编译产物
+      - name: 生成 Release 标签名
+        id: tag
+        shell: pwsh
+        run: |
+          $tagName = "${{ github.event.inputs.tag_name }}"
+          if ([string]::IsNullOrWhiteSpace($tagName)) {
+            $tagName = "v1.0.2-cn-" + (Get-Date -Format "yyyyMMdd-HHmm")
+          }
+          echo "name=$tagName" >> $env:GITHUB_OUTPUT
+
+      - name: 发布到 GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: Cowabunga Lite 中文版 (${{ steps.tag.outputs.name }})
+          body: |
+            ### Cowabunga Lite Windows 简体中文汉化版
+            * 由**柒吾**进行汉化，微信公众号：**柒吾**
+            * 基于上游开源项目 [Avangelista/CowabungaLiteWindows](https://github.com/Avangelista/CowabungaLiteWindows)（遵循 GPL-3.0 协议）
+            * 下载下方 `CowabungaLite-Windows-CN.zip`，解压后双击 `CowabungaLite.exe` 即可运行。
+          files: CowabungaLite-Windows-CN.zip
+          draft: false
+          prerelease: false
+
+      - name: 上传编译产物 (Artifact 备份)
         uses: actions/upload-artifact@v4
         with:
           name: CowabungaLite-Windows-CN
-          path: dist/
+          path: CowabungaLite-Windows-CN.zip
