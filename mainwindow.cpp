@@ -65,12 +65,12 @@ void MainWindow::updateInterfaceForNewDevice()
         if (DeviceManager::getInstance().getCurrentVersion() >= Version(17))
         {
             ui->loadLocSimBtn->setEnabled(false);
-            ui->loadLocSimBtn->setText("Unavailable");
+            ui->loadLocSimBtn->setText("当前系统不可用");
         }
         else
         {
             ui->loadLocSimBtn->setEnabled(true);
-            ui->loadLocSimBtn->setText("Start Location Simulation");
+            ui->loadLocSimBtn->setText("开启虚拟定位");
         }
 
         // MainWindow::loadExplorePage();
@@ -100,7 +100,7 @@ void MainWindow::refreshDevices()
     if (devices.empty())
     {
         ui->devicePicker->setEnabled(false);
-        ui->devicePicker->addItem(QString("None"), QVariant::fromValue(NULL));
+        ui->devicePicker->addItem(QString("未连接设备"), QVariant::fromValue(NULL));
         ui->pages->setCurrentIndex(static_cast<int>(Page::Home));
         ui->homePageBtn->setChecked(true);
 
@@ -222,7 +222,7 @@ void MainWindow::updatePhoneInfo()
     }
     else
     {
-        ui->phoneNameLbl->setText("No Device");
+        ui->phoneNameLbl->setText("未连接设备");
     }
     auto version = DeviceManager::getInstance().getCurrentVersion();
     if (version)
@@ -231,21 +231,21 @@ void MainWindow::updatePhoneInfo()
         {
             if (*version >= Version(18))
             {
-                ui->phoneVersionLbl->setText("<a style=\"text-decoration:none; color: white;\" href=\"#\">iOS " + QString::fromStdString(version->toString()) + " <span style=\"color: #ffff00;\">Supported, YMMV.</span></a>");
+                ui->phoneVersionLbl->setText("<a style=\"text-decoration:none; color: white;\" href=\"#\">iOS " + QString::fromStdString(version->toString()) + " <span style=\"color: #ffff00;\">已支持（部分功能视机型而定）</span></a>");
             }
             else
             {
-                ui->phoneVersionLbl->setText("<a style=\"text-decoration:none; color: white;\" href=\"#\">iOS " + QString::fromStdString(version->toString()) + " <span style=\"color: #32d74b;\">Supported!</span></a>");
+                ui->phoneVersionLbl->setText("<a style=\"text-decoration:none; color: white;\" href=\"#\">iOS " + QString::fromStdString(version->toString()) + " <span style=\"color: #32d74b;\">已支持！</span></a>");
             }
         }
         else
         {
-            ui->phoneVersionLbl->setText("<a style=\"text-decoration:none; color: white;\" href=\"#\">iOS " + QString::fromStdString(version->toString()) + " <span style=\"color: #ff453a;\">Not Supported.</span></a>");
+            ui->phoneVersionLbl->setText("<a style=\"text-decoration:none; color: white;\" href=\"#\">iOS " + QString::fromStdString(version->toString()) + " <span style=\"color: #ff453a;\">暂不支持</span></a>");
         }
     }
     else
     {
-        ui->phoneVersionLbl->setText("Please connect a device.");
+        ui->phoneVersionLbl->setText("请连接 iOS 设备。");
     }
 }
 
@@ -381,7 +381,7 @@ void MainWindow::addThemeRow(QWidget *parent, const QString &name, const QString
 
 void MainWindow::loadExplorePage()
 {
-    ui->exploreSubLbl->setText("Loading...");
+    ui->exploreSubLbl->setText("正在加载...");
     QNetworkAccessManager manager;
     QUrl apiUrl("https://raw.githubusercontent.com/leminlimez/Cowabunga-explore-repo/main/icon-themes.json");
     QNetworkReply *reply = manager.get(QNetworkRequest(apiUrl));
@@ -454,11 +454,11 @@ void MainWindow::loadExplorePage()
         QLabel *authorLabel = new QLabel(author);
 
         QToolButton *downloadButton = new QToolButton;
-        downloadButton->setText("Download"); // Set the download text
+        downloadButton->setText("下载"); // Set the download text
         connect(downloadButton, &QToolButton::clicked, [this, themeUrl, name, downloadButton]()
                 {
             // Download the ZIP file
-            downloadButton->setText("Downloading...");
+            downloadButton->setText("下载中...");
             qDebug() << "Downloading:" << themeUrl;
             QNetworkAccessManager downloadManager;
             QNetworkReply *downloadReply = downloadManager.get(QNetworkRequest(QUrl(themeUrl)));
@@ -479,7 +479,7 @@ void MainWindow::loadExplorePage()
                 qDebug() << "ZIP file downloaded and saved to:" << zipFilePath;
                 QString themeDirectoryPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/Themes/" + name;
                 Utils::unzip(zipFilePath, themeDirectoryPath, true);
-                downloadButton->setText("Done!");
+                downloadButton->setText("已完成！");
                 MainWindow::loadThemes();
             } });
 
@@ -509,7 +509,7 @@ void MainWindow::loadExplorePage()
 // Loc Sim Page
 void MainWindow::on_loadLocSimBtn_clicked()
 {
-    ui->loadLocSimBtn->setText("Loading...");
+    ui->loadLocSimBtn->setText("正在加载...");
 
     auto diskDirectoryPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/DevDisks";
     auto diskDirectory = QDir(diskDirectoryPath);
@@ -519,7 +519,7 @@ void MainWindow::on_loadLocSimBtn_clicked()
         if (!diskDirectory.mkpath("."))
         {
             qDebug() << "Failed to create directory: " << diskDirectoryPath;
-            ui->loadLocSimBtn->setText("Failed - Failed to create directory: " + diskDirectoryPath);
+            ui->loadLocSimBtn->setText("失败 - 无法创建目录：" + diskDirectoryPath);
             return;
         }
     }
@@ -627,14 +627,14 @@ void MainWindow::on_loadLocSimBtn_clicked()
                     }
                     else
                     {
-                        ui->loadLocSimBtn->setText("Failed - " + error);
+                        ui->loadLocSimBtn->setText("失败 - " + error);
                     }
                 }
             }
             else
             {
                 qDebug() << "Failed to save ZIP file:" << zipFilePath;
-                ui->loadLocSimBtn->setText("Failed - Failed to save ZIP file: " + zipFilePath);
+                ui->loadLocSimBtn->setText("失败 - 保存 ZIP 文件失败：" + zipFilePath);
             }
         }
         else
@@ -664,7 +664,7 @@ void MainWindow::on_loadLocSimBtn_clicked()
                 }
                 else
                 {
-                    ui->loadLocSimBtn->setText("Failed - " + error);
+                    ui->loadLocSimBtn->setText("失败 - " + error);
                 }
             }
         }
@@ -672,7 +672,7 @@ void MainWindow::on_loadLocSimBtn_clicked()
     else
     {
         qDebug() << "No matching release found.";
-        ui->loadLocSimBtn->setText("Failed - No matching release found.");
+        ui->loadLocSimBtn->setText("失败 - 未找到匹配的开发者镜像版本。");
     }
 }
 
@@ -844,7 +844,7 @@ void MainWindow::on_themesBtn_clicked()
 
 void MainWindow::on_importThemeFolderBtn_clicked()
 {
-    QString selectedFile = QFileDialog::getExistingDirectory(nullptr, "Select Folder", "", QFileDialog::ShowDirsOnly);
+    QString selectedFile = QFileDialog::getExistingDirectory(nullptr, "选择主题文件夹", "", QFileDialog::ShowDirsOnly);
 
     if (!selectedFile.isEmpty())
     {
@@ -878,7 +878,7 @@ void MainWindow::on_importThemeFolderBtn_clicked()
 
 void MainWindow::on_importThemeZipBtn_clicked()
 {
-    QString selectedFile = QFileDialog::getOpenFileName(nullptr, "Select Zip File", "", "Zip Files (*.zip)", nullptr, QFileDialog::ReadOnly);
+    QString selectedFile = QFileDialog::getOpenFileName(nullptr, "选择 ZIP 主题包", "", "ZIP 压缩包 (*.zip)", nullptr, QFileDialog::ReadOnly);
 
     if (!selectedFile.isEmpty())
     {
@@ -984,8 +984,8 @@ void MainWindow::loadIcons()
         auto user_icon = DeviceManager::getInstance().getUserIcon(bundle);
         auto border = DeviceManager::getInstance().getBorder(bundle);
 
-        QCheckBox *borderCheckBox = new QCheckBox("Border", ui->iconsCnt);
-        QCheckBox *addToDeviceCheckBox = new QCheckBox("Add to Device", ui->iconsCnt);
+        QCheckBox *borderCheckBox = new QCheckBox("图标边框", ui->iconsCnt);
+        QCheckBox *addToDeviceCheckBox = new QCheckBox("添加到设备", ui->iconsCnt);
         QLineEdit *nameLineEdit = new QLineEdit(ui->iconsCnt);
         QToolButton *iconButton = new QToolButton(ui->iconsCnt);
 
@@ -1035,7 +1035,7 @@ void MainWindow::loadIcons()
                 { DeviceManager::getInstance().setAddToDevice(bundle, checked); });
 
         // Name Line Edit
-        nameLineEdit->setPlaceholderText("Hidden Name (" + QString::fromStdString(name) + ")");
+        nameLineEdit->setPlaceholderText("隐藏名称 (" + QString::fromStdString(name) + ")");
         if (user_name)
         {
             nameLineEdit->setText(QString::fromStdString(*user_name));
@@ -1102,7 +1102,7 @@ void MainWindow::loadIcons()
         connect(iconButton, &QToolButton::clicked, [this, bundle, addToDeviceCheckBox, iconButton]()
                 {
             QString initialPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/Themes";
-            QString filePath = QFileDialog::getOpenFileName(this, "Select File", initialPath, "App Icons (*.PNG)");
+            QString filePath = QFileDialog::getOpenFileName(this, "选择图标文件", initialPath, "应用图标 (*.PNG)");
 
             if (!filePath.isEmpty()) {
                 DeviceManager::getInstance().setUserIcon(bundle, filePath.toStdString());
@@ -1224,7 +1224,7 @@ void MainWindow::loadThemes()
     if (folderList.isEmpty())
     {
         QVBoxLayout *layout = new QVBoxLayout(ui->themesCnt);
-        QLabel *label = new QLabel("No themes. Import one, or visit the Explore page.");
+        QLabel *label = new QLabel("暂无主题。请导入本地主题，或前往“探索主题”页面下载。");
         label->setAlignment(Qt::AlignCenter);
         layout->addWidget(label);
         ui->themesCnt->setFixedHeight(150);
@@ -1299,12 +1299,12 @@ void MainWindow::loadThemes()
         cameraButton->setStyleSheet("QToolButton { min-height: 0px; background: none; padding: 0px; border: none; }");
 
         QLabel *name = new QLabel(widget);
-        name->setText(folderName + " • " + QString::number(numIcons) + " Icons");
+        name->setText(folderName + " • " + QString::number(numIcons) + " 个图标");
         name->setAlignment(Qt::AlignCenter);
 
         // Create a QPushButton
         QToolButton *applyButton = new QToolButton(widget);
-        applyButton->setText("Apply");
+        applyButton->setText("应用");
         applyButton->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         connect(applyButton, &QToolButton::clicked, [this, directory]()
                 {
@@ -1444,7 +1444,7 @@ void MainWindow::loadStatusBar()
     ui->pStrengthChk->setChecked(StatusManager::getInstance().isGSMSignalStrengthBarsOverridden());
     auto pos = StatusManager::getInstance().getGSMSignalStrengthBarsOverride();
     ui->pStrengthSld->setValue(pos);
-    ui->pStrengthLbl->setText(QString::number(pos) + (pos == 1 ? " Bar" : " Bars"));
+    ui->pStrengthLbl->setText(QString::number(pos) + " 格");
 
     // Secondary Cellular
     if (sm.isSecondaryCellularServiceOverridden())
@@ -1471,7 +1471,7 @@ void MainWindow::loadStatusBar()
     ui->sStrengthChk->setChecked(StatusManager::getInstance().isSecondaryGSMSignalStrengthBarsOverridden());
     pos = StatusManager::getInstance().getSecondaryGSMSignalStrengthBarsOverride();
     ui->sStrengthSld->setValue(pos);
-    ui->sStrengthLbl->setText(QString::number(pos) + (pos == 1 ? " Bar" : " Bars"));
+    ui->sStrengthLbl->setText(QString::number(pos) + " 格");
 
     // Time etc.
     ui->timeChk->setChecked(StatusManager::getInstance().isTimeOverridden());
@@ -1487,7 +1487,7 @@ void MainWindow::loadStatusBar()
     ui->wifiStrengthChk->setChecked(StatusManager::getInstance().isWiFiSignalStrengthBarsOverridden());
     pos = StatusManager::getInstance().getWiFiSignalStrengthBarsOverride();
     ui->wifiStrengthSld->setValue(pos);
-    ui->wifiStrengthLbl->setText(QString::number(pos) + (pos == 1 ? " Bar" : " Bars"));
+    ui->wifiStrengthLbl->setText(QString::number(pos) + " 格");
     ui->numericWifiChk->setChecked(StatusManager::getInstance().isRawWiFiSignalShown());
     ui->numericCellChk->setChecked(StatusManager::getInstance().isRawGSMSignalShown());
 
@@ -1601,7 +1601,7 @@ void MainWindow::on_pStrengthChk_clicked(bool checked)
 
 void MainWindow::on_pStrengthSld_sliderMoved(int pos)
 {
-    ui->pStrengthLbl->setText(QString::number(pos) + (pos == 1 ? " Bar" : " Bars"));
+    ui->pStrengthLbl->setText(QString::number(pos) + " 格");
     if (ui->pStrengthChk->checkState())
     {
         StatusManager::getInstance().setGSMSignalStrengthBars(pos);
@@ -1697,7 +1697,7 @@ void MainWindow::on_sStrengthChk_clicked(bool checked)
 
 void MainWindow::on_sStrengthSld_sliderMoved(int pos)
 {
-    ui->sStrengthLbl->setText(QString::number(pos) + (pos == 1 ? " Bar" : " Bars"));
+    ui->sStrengthLbl->setText(QString::number(pos) + " 格");
     if (ui->sStrengthChk->checkState())
     {
         StatusManager::getInstance().setSecondaryGSMSignalStrengthBars(pos);
@@ -1799,7 +1799,7 @@ void MainWindow::on_wifiStrengthChk_clicked(bool checked)
 
 void MainWindow::on_wifiStrengthSld_sliderMoved(int pos)
 {
-    ui->wifiStrengthLbl->setText(QString::number(pos) + (pos == 1 ? " Bar" : " Bars"));
+    ui->wifiStrengthLbl->setText(QString::number(pos) + " 格");
     if (ui->wifiStrengthChk->checkState())
     {
         StatusManager::getInstance().setWiFiSignalStrengthBars(pos);
@@ -1881,13 +1881,13 @@ void MainWindow::loadSpringboardOptions()
     if (value)
     {
         double speed = dynamic_cast<PList::Real *>(value)->GetValue();
-        ui->UIAnimSpeedLbl->setText(QString::number(speed) + (speed == 1 ? " (Default)" : speed > 1 ? " (Slow)"
-                                                                                                    : " (Fast)"));
+        ui->UIAnimSpeedLbl->setText(QString::number(speed) + (speed == 1 ? "（默认）" : speed > 1 ? "（较慢）"
+                                                                                                    : "（较快）"));
         ui->UIAnimSpeedSld->setValue(speed * 100);
     }
     else
     {
-        ui->UIAnimSpeedLbl->setText("1 (Default)");
+        ui->UIAnimSpeedLbl->setText("1（默认）");
         ui->UIAnimSpeedSld->setValue(100);
     }
     location = QString::fromStdString(*workspace + "/SpringboardOptions/ConfigProfileDomain/Library/ConfigurationProfiles/SharedDeviceConfiguration.plist");
@@ -2002,8 +2002,8 @@ void MainWindow::on_footnoteTxt_textEdited(const QString &text)
 void MainWindow::on_UIAnimSpeedSld_sliderMoved(int pos)
 {
     double speed = pos / 100.0;
-    ui->UIAnimSpeedLbl->setText(QString::number(speed) + (speed == 1 ? " (Default)" : speed > 1 ? " (Slow)"
-                                                                                                : " (Fast)"));
+    ui->UIAnimSpeedLbl->setText(QString::number(speed) + (speed == 1 ? "（默认）" : speed > 1 ? "（较慢）"
+                                                                                                : "（较快）"));
     auto workspace = DeviceManager::getInstance().getCurrentWorkspace();
     if (!workspace)
         return;
@@ -2725,7 +2725,7 @@ void MainWindow::updateEnabledTweaks()
     auto tweaks = DeviceManager::getInstance().getEnabledTweaks();
     if (tweaks.empty())
     {
-        labelText = "None";
+        labelText = "无";
     }
     else
     {
@@ -2762,7 +2762,7 @@ void MainWindow::on_applyTweaksBtn_clicked()
 void MainWindow::on_removeTweaksBtn_clicked()
 {
     QMessageBox::StandardButton reply;
-    reply = QMessageBox::question(nullptr, "Sure?", "This will remove all tweaks previously added with Cowabunga Lite (except themed app icons, you'll need to remove them manually).\n\nAre you sure?", QMessageBox::Yes | QMessageBox::No);
+    reply = QMessageBox::question(nullptr, "确认移除？", "此操作将移除之前通过 Cowabunga Lite 添加的所有修改项（已应用的自定义图标除外，需在设备上手动删除）。\n\n确定要继续吗？", QMessageBox::Yes | QMessageBox::No);
     if (reply == QMessageBox::Yes)
     {
         DeviceManager::getInstance().removeTweaks(ui->statusLbl, false);
@@ -2772,7 +2772,7 @@ void MainWindow::on_removeTweaksBtn_clicked()
 void MainWindow::on_deepCleanBtn_clicked()
 {
     QMessageBox::StandardButton reply;
-    reply = QMessageBox::question(nullptr, "Sure?", "This will remove all tweaks previously added with Cowabunga Lite (except themed app icons, you'll need to remove them manually).\n\nIt will also remove any tweaks that may have been set with older versions.\n\nAre you sure?", QMessageBox::Yes | QMessageBox::No);
+    reply = QMessageBox::question(nullptr, "确认深度清理？", "此操作将移除之前通过 Cowabunga Lite 添加的所有修改项（已应用的自定义图标除外，需在设备上手动删除）。\n\n同时还会清理旧版本可能残留的所有修改项。\n\n确定要继续吗？", QMessageBox::Yes | QMessageBox::No);
     if (reply == QMessageBox::Yes)
     {
         DeviceManager::getInstance().removeTweaks(ui->statusLbl, true);
