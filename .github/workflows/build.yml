@@ -27,23 +27,35 @@ jobs:
           host: 'windows'
           target: 'desktop'
           arch: 'win64_mingw'
+          dir: '${{ runner.temp }}/Qt'
           tools: 'tools_mingw90,qt.tools.win64_mingw900'
 
-      - name: 配置 MinGW 环境变量
+      - name: 配置 Qt6 与 MinGW 环境变量
         shell: pwsh
         run: |
-          $qtDir = $env:Qt6_DIR
-          Write-Host "Qt6_DIR: $qtDir"
-          $qtRoot = (Resolve-Path "$qtDir\..\..\..").Path
-          $mingwBin = Get-ChildItem -Path "$qtRoot\Tools" -Directory -Filter "mingw*" -ErrorAction SilentlyContinue | Select-Object -First 1
-          if ($mingwBin) {
-            $binPath = Join-Path $mingwBin.FullName "bin"
-            Write-Host "Found MinGW bin: $binPath"
-            Add-Content -Path $env:GITHUB_PATH -Value $binPath
-          } else {
-            Write-Error "未找到 MinGW 工具链目录"
+          $qtRoot = "${{ runner.temp }}\Qt"
+          $qtPrefix = Join-Path $qtRoot "6.6.3\mingw_64"
+          $qtBin = Join-Path $qtPrefix "bin"
+
+          if (!(Test-Path $qtBin)) {
+            Write-Error "未找到 Qt6 bin 目录: $qtBin"
             exit 1
           }
+
+          $mingwDir = Get-ChildItem -Path (Join-Path $qtRoot "Tools") -Directory -Filter "mingw*" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (!$mingwDir) {
+            Write-Error "未找到 MinGW 工具链目录: $qtRoot\Tools"
+            exit 1
+          }
+          $mingwBin = Join-Path $mingwDir.FullName "bin"
+
+          Write-Host "Qt Prefix: $qtPrefix"
+          Write-Host "Qt Bin:    $qtBin"
+          Write-Host "MinGW Bin: $mingwBin"
+
+          Add-Content -Path $env:GITHUB_PATH -Value $qtBin
+          Add-Content -Path $env:GITHUB_PATH -Value $mingwBin
+          Add-Content -Path $env:GITHUB_ENV -Value "QT_PREFIX=$qtPrefix"
 
       - name: 补全 libimobiledevice 依赖 DLL 和 EXE
         shell: pwsh
@@ -80,7 +92,7 @@ jobs:
       - name: 配置 CMake
         shell: pwsh
         run: |
-          cmake -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++
+          cmake -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_PREFIX_PATH="$env:QT_PREFIX"
 
       - name: 编译项目
         shell: pwsh
