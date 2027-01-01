@@ -29,7 +29,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>Cowabunga Lite</string>
+   <string>Cowabunga Lite 中文版 - 柒吾汉化</string>
   </property>
   <property name="styleSheet">
    <string notr="true">QWidget {
@@ -156,7 +156,7 @@ QSlider::tick:horizontal {
     <enum>Qt::NoContextMenu</enum>
    </property>
    <property name="locale">
-    <locale language="English" country="UnitedStates"/>
+    <locale language="Chinese" country="China"/>
    </property>
    <property name="cls" stdset="0">
     <string>central</string>
@@ -278,7 +278,7 @@ QSlider::tick:horizontal {
 }</string>
                </property>
                <property name="placeholderText">
-                <string>None</string>
+                <string>未连接设备</string>
                </property>
                <property name="duplicatesEnabled">
                 <bool>true</bool>
@@ -331,7 +331,7 @@ QToolButton:pressed {
 }</string>
          </property>
          <property name="text">
-          <string>Cowabunga Lite</string>
+          <string>Cowabunga Lite 中文版 - 柒吾汉化</string>
          </property>
         </widget>
        </item>
@@ -418,7 +418,7 @@ QToolButton:pressed {
              </sizepolicy>
             </property>
             <property name="text">
-             <string>    Home</string>
+             <string>    首页</string>
             </property>
             <property name="icon">
              <iconset resource="resources.qrc">
@@ -450,7 +450,7 @@ QToolButton:pressed {
              </sizepolicy>
             </property>
             <property name="text">
-             <string>    Explore</string>
+             <string>    探索主题</string>
             </property>
             <property name="icon">
              <iconset resource="resources.qrc">
@@ -479,7 +479,7 @@ QToolButton:pressed {
              </sizepolicy>
             </property>
             <property name="text">
-             <string>    Location Simulation</string>
+             <string>    虚拟定位</string>
             </property>
             <property name="icon">
              <iconset resource="resources.qrc">
@@ -523,7 +523,7 @@ QToolButton:pressed {
              </sizepolicy>
             </property>
             <property name="text">
-             <string>    Icon Theming</string>
+             <string>    图标主题</string>
             </property>
             <property name="icon">
              <iconset resource="resources.qrc">
@@ -552,7 +552,7 @@ QToolButton:pressed {
              </sizepolicy>
             </property>
             <property name="text">
-             <string>    Status Bar</string>
+             <string>    状态栏</string>
             </property>
             <property name="icon">
              <iconset resource="resources.qrc">
@@ -581,7 +581,7 @@ QToolButton:pressed {
              </sizepolicy>
             </property>
             <property name="text">
-             <string>    Control Center</string>
+             <string>    控制中心</string>
             </property>
             <property name="icon">
              <iconset resource="resources.qrc">
@@ -610,7 +610,7 @@ QToolButton:pressed {
              </sizepolicy>
             </property>
             <property name="text">
-             <string>    Springboard Options</string>
+             <string>    主屏幕选项</string>
             </property>
             <property name="icon">
              <iconset resource="resources.qrc">
@@ -639,7 +639,7 @@ QToolButton:pressed {
              </sizepolicy>
             </property>
             <property name="text">
-             <string>    Internal Options</string>
+             <string>    内部调试选项</string>
             </property>
             <property name="icon">
              <iconset resource="resources.qrc">
@@ -668,7 +668,7 @@ QToolButton:pressed {
              </sizepolicy>
             </property>
             <property name="text">
-             <string>    Setup Options</string>
+             <string>    系统设置选项</string>
             </property>
             <property name="icon">
              <iconset resource="resources.qrc">
@@ -712,7 +712,7 @@ QToolButton:pressed {
              </sizepolicy>
             </property>
             <property name="text">
-             <string>    Apply</string>
+             <string>    应用修改</string>
             </property>
             <property name="icon">
              <iconset resource="resources.qrc">
@@ -856,7 +856,7 @@ QToolButton:pressed {
                        </font>
                       </property>
                       <property name="text">
-                       <string>Phone</string>
+                       <string>未连接设备</string>
                       </property>
                      </widget>
                     </item>
@@ -866,7 +866,7 @@ QToolButton:pressed {
                        <cursorShape>PointingHandCursor</cursorShape>
                       </property>
                       <property name="text">
-                       <string>&lt;a style=&quot;text-decoration:none; color: white&quot; href=&quot;#&quot;&gt;Version&lt;/a&gt;</string>
+                       <string>&lt;a style=&quot;text-decoration:none; color: white&quot; href=&quot;#&quot;&gt;系统版本&lt;/a&gt;</string>
                       </property>
                       <property name="textFormat">
                        <enum>Qt::RichText</enum>
@@ -1026,7 +1026,7 @@ QToolButton:pressed {
                     <item>
                      <widget class="QToolButton" name="patreonBtn">
                       <property name="text">
-                       <string>  Star the Project on GitHub</string>
+                       <string>  在 GitHub 上点亮 Star</string>
                       </property>
                       <property name="icon">
                        <iconset resource="resources.qrc">
@@ -1040,7 +1040,7 @@ QToolButton:pressed {
                     <item>
                      <widget class="QToolButton" name="discordBtn">
                       <property name="text">
-                       <string>  Join the Discord</string>
+                       <string>  加入 Discord 社区</string>
                       </property>
                       <property name="icon">
                        <iconset resource="resources.qrc">
@@ -1237,7 +1237,7 @@ QToolButton:pressed {
 }</string>
                       </property>
                       <property name="text">
-                       <string>Main Windows Developer, Backup Generator, App Getter</string>
+                       <string>Windows 版主开发者、备份生成器、应用获取器</string>
                       </property>
                      </widget>
                     </item>
@@ -1380,7 +1380,7 @@ QToolButton:pressed {
 }</string>
                       </property>
                       <property name="text">
-                       <string>Main Mac Developer, Cowabunga MDC Developer</string>
+                       <string>Mac 版主开发者、Cowabunga MDC 开发者</string>
                       </property>
                      </widget>
                     </item>
@@ -1422,7 +1422,7 @@ QToolButton:pressed {
 }</string>
                       </property>
                       <property name="text">
-                       <string>Additional Thanks</string>
+                       <string>特别鸣谢</string>
                       </property>
                      </widget>
                     </item>
@@ -1514,7 +1514,7 @@ QToolButton:pressed {
               <item>
                <widget class="QLabel" name="label">
                 <property name="text">
-                 <string>Cowabunga Lite Windows - Version 1.0.2</string>
+                 <string>由柒吾进行汉化，微信公众号：柒吾  |  Cowabunga Lite Windows - v1.0.2</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
@@ -1596,7 +1596,7 @@ QToolButton:pressed {
                        </font>
                       </property>
                       <property name="text">
-                       <string>Explore</string>
+                       <string>探索主题</string>
                       </property>
                      </widget>
                     </item>
@@ -1726,7 +1726,7 @@ QToolButton:pressed {
                        </font>
                       </property>
                       <property name="text">
-                       <string>Location Simulation</string>
+                       <string>虚拟定位</string>
                       </property>
                      </widget>
                     </item>
@@ -1756,7 +1756,7 @@ QToolButton:pressed {
                  <item>
                   <widget class="QToolButton" name="loadLocSimBtn">
                    <property name="text">
-                    <string>Start Location Simulation</string>
+                    <string>开启虚拟定位</string>
                    </property>
                   </widget>
                  </item>
@@ -1824,7 +1824,7 @@ QToolButton:pressed {
                     <item>
                      <widget class="QLabel" name="label_7">
                       <property name="text">
-                       <string>Latitude</string>
+                       <string>纬度 (Latitude)</string>
                       </property>
                       <property name="alignment">
                        <set>Qt::AlignCenter</set>
@@ -1844,7 +1844,7 @@ QToolButton:pressed {
                     <item>
                      <widget class="QLabel" name="label_11">
                       <property name="text">
-                       <string>Longitude</string>
+                       <string>经度 (Longitude)</string>
                       </property>
                       <property name="alignment">
                        <set>Qt::AlignCenter</set>
@@ -1879,7 +1879,7 @@ QToolButton:pressed {
                        <item>
                         <widget class="QToolButton" name="setLocationBtn">
                          <property name="text">
-                          <string>Set Location</string>
+                          <string>设置定位</string>
                          </property>
                         </widget>
                        </item>
@@ -1904,7 +1904,7 @@ QToolButton:pressed {
                        <item>
                         <widget class="QToolButton" name="resetLocationBtn">
                          <property name="text">
-                          <string>Reset Location</string>
+                          <string>重置定位</string>
                          </property>
                         </widget>
                        </item>
@@ -2011,14 +2011,14 @@ QToolButton:pressed {
                        </font>
                       </property>
                       <property name="text">
-                       <string>Icon Theming</string>
+                       <string>图标主题</string>
                       </property>
                      </widget>
                     </item>
                     <item>
                      <widget class="QCheckBox" name="themesEnabledChk">
                       <property name="text">
-                       <string>Modify</string>
+                       <string>启用修改</string>
                       </property>
                      </widget>
                     </item>
@@ -2064,7 +2064,7 @@ QToolButton:pressed {
 }</string>
                       </property>
                       <property name="text">
-                       <string>Import Theme:</string>
+                       <string>导入主题：</string>
                       </property>
                      </widget>
                     </item>
@@ -2150,7 +2150,7 @@ QToolButton:pressed {
                  <item>
                   <widget class="QLabel" name="label_3">
                    <property name="text">
-                    <string>Customize Individual Apps</string>
+                    <string>自定义单个应用图标</string>
                    </property>
                   </widget>
                  </item>
@@ -2194,7 +2194,7 @@ QToolButton:pressed {
                        </sizepolicy>
                       </property>
                       <property name="text">
-                       <string>Hide/Show All App Names</string>
+                       <string>隐藏/显示全部应用名称</string>
                       </property>
                      </widget>
                     </item>
@@ -2207,7 +2207,7 @@ QToolButton:pressed {
                        </sizepolicy>
                       </property>
                       <property name="text">
-                       <string>Toggle All &quot;Border&quot;</string>
+                       <string>批量切换“图标边框”</string>
                       </property>
                      </widget>
                     </item>
@@ -2220,7 +2220,7 @@ QToolButton:pressed {
                        </sizepolicy>
                       </property>
                       <property name="text">
-                       <string>Toggle All &quot;Add to Device&quot;</string>
+                       <string>批量切换“添加到设备”</string>
                       </property>
                      </widget>
                     </item>
@@ -2305,14 +2305,14 @@ QToolButton:pressed {
                        </font>
                       </property>
                       <property name="text">
-                       <string>Status Bar</string>
+                       <string>状态栏</string>
                       </property>
                      </widget>
                     </item>
                     <item>
                      <widget class="QCheckBox" name="statusBarEnabledChk">
                       <property name="text">
-                       <string>Modify</string>
+                       <string>启用修改</string>
                       </property>
                      </widget>
                     </item>
@@ -2419,7 +2419,7 @@ QToolButton:pressed {
                      <item>
                       <widget class="QLabel" name="label_9">
                        <property name="text">
-                        <string>Primary Cellular</string>
+                        <string>主卡蜂窝网络</string>
                        </property>
                       </widget>
                      </item>
@@ -2450,7 +2450,7 @@ QToolButton:pressed {
                         <item>
                          <widget class="QRadioButton" name="pDefaultRdo">
                           <property name="text">
-                           <string>Default</string>
+                           <string>默认</string>
                           </property>
                           <property name="checked">
                            <bool>true</bool>
@@ -2460,14 +2460,14 @@ QToolButton:pressed {
                         <item>
                          <widget class="QRadioButton" name="pShowRdo">
                           <property name="text">
-                           <string>Force Show</string>
+                           <string>强制显示</string>
                           </property>
                          </widget>
                         </item>
                         <item>
                          <widget class="QRadioButton" name="pHideRdo">
                           <property name="text">
-                           <string>Force Hide</string>
+                           <string>强制隐藏</string>
                           </property>
                          </widget>
                         </item>
@@ -2490,35 +2490,35 @@ QToolButton:pressed {
                      <item>
                       <widget class="QCheckBox" name="pCarrierChk">
                        <property name="text">
-                        <string>Change Carrier Text</string>
+                        <string>修改运营商名称</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QLineEdit" name="pCarrierTxt">
                        <property name="placeholderText">
-                        <string>Carrier Text</string>
+                        <string>输入自定义运营商名称</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="pBadgeChk">
                        <property name="text">
-                        <string>Change Service Badge Text</string>
+                        <string>修改网络角标文字</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QLineEdit" name="pBadgeTxt">
                        <property name="placeholderText">
-                        <string>Service Badge Text</string>
+                        <string>输入自定义网络角标文字</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="pTypeChk">
                        <property name="text">
-                        <string>Change Data Network Type</string>
+                        <string>修改蜂窝网络类型图标</string>
                        </property>
                       </widget>
                      </item>
@@ -2608,7 +2608,7 @@ QComboBox QAbstractItemView::item:hover {
                        </item>
                        <item>
                         <property name="text">
-                         <string>Personal Hotspot</string>
+                         <string>个人热点</string>
                         </property>
                        </item>
                        <item>
@@ -2656,7 +2656,7 @@ QComboBox QAbstractItemView::item:hover {
                      <item>
                       <widget class="QCheckBox" name="pStrengthChk">
                        <property name="text">
-                        <string>Change Signal Strength</string>
+                        <string>修改信号强度</string>
                        </property>
                       </widget>
                      </item>
@@ -2690,7 +2690,7 @@ QComboBox QAbstractItemView::item:hover {
                            </size>
                           </property>
                           <property name="text">
-                           <string>0 Bars</string>
+                           <string>0 格</string>
                           </property>
                          </widget>
                         </item>
@@ -2731,7 +2731,7 @@ QComboBox QAbstractItemView::item:hover {
                      <item>
                       <widget class="QLabel" name="label_10">
                        <property name="text">
-                        <string>Secondary Cellular</string>
+                        <string>副卡蜂窝网络</string>
                        </property>
                       </widget>
                      </item>
@@ -2756,7 +2756,7 @@ QComboBox QAbstractItemView::item:hover {
                         <item>
                          <widget class="QRadioButton" name="sDefaultRdo">
                           <property name="text">
-                           <string>Default</string>
+                           <string>默认</string>
                           </property>
                           <property name="checked">
                            <bool>true</bool>
@@ -2766,14 +2766,14 @@ QComboBox QAbstractItemView::item:hover {
                         <item>
                          <widget class="QRadioButton" name="sShowRdo">
                           <property name="text">
-                           <string>Force Show</string>
+                           <string>强制显示</string>
                           </property>
                          </widget>
                         </item>
                         <item>
                          <widget class="QRadioButton" name="sHideRdo">
                           <property name="text">
-                           <string>Force Hide</string>
+                           <string>强制隐藏</string>
                           </property>
                          </widget>
                         </item>
@@ -2796,35 +2796,35 @@ QComboBox QAbstractItemView::item:hover {
                      <item>
                       <widget class="QCheckBox" name="sCarrierChk">
                        <property name="text">
-                        <string>Change Carrier Text</string>
+                        <string>修改运营商名称</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QLineEdit" name="sCarrierTxt">
                        <property name="placeholderText">
-                        <string>Carrier Text</string>
+                        <string>输入自定义运营商名称</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="sBadgeChk">
                        <property name="text">
-                        <string>Change Service Badge Text</string>
+                        <string>修改网络角标文字</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QLineEdit" name="sBadgeTxt">
                        <property name="placeholderText">
-                        <string>Service Badge Text</string>
+                        <string>输入自定义网络角标文字</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="sTypeChk">
                        <property name="text">
-                        <string>Change Data Network Type</string>
+                        <string>修改蜂窝网络类型图标</string>
                        </property>
                       </widget>
                      </item>
@@ -2911,7 +2911,7 @@ QComboBox QAbstractItemView::item:hover {
                        </item>
                        <item>
                         <property name="text">
-                         <string>Personal Hotspot</string>
+                         <string>个人热点</string>
                         </property>
                        </item>
                        <item>
@@ -2959,7 +2959,7 @@ QComboBox QAbstractItemView::item:hover {
                      <item>
                       <widget class="QCheckBox" name="sStrengthChk">
                        <property name="text">
-                        <string>Change Signal Strength</string>
+                        <string>修改信号强度</string>
                        </property>
                       </widget>
                      </item>
@@ -2987,7 +2987,7 @@ QComboBox QAbstractItemView::item:hover {
                            </size>
                           </property>
                           <property name="text">
-                           <string>0 Bars</string>
+                           <string>0 格</string>
                           </property>
                          </widget>
                         </item>
@@ -3028,49 +3028,49 @@ QComboBox QAbstractItemView::item:hover {
                      <item>
                       <widget class="QCheckBox" name="timeChk">
                        <property name="text">
-                        <string>Change Status Bar Time Text*</string>
+                        <string>修改状态栏时间文字*</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QLineEdit" name="timeTxt">
                        <property name="placeholderText">
-                        <string>Status Bar Time Text</string>
+                        <string>输入自定义时间文字</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="breadcrumbChk">
                        <property name="text">
-                        <string>Change Breadcrumb Text</string>
+                        <string>修改左上角返回提示文字</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QLineEdit" name="breadcrumbTxt">
                        <property name="placeholderText">
-                        <string>Breadcrumb Text</string>
+                        <string>输入自定义返回提示文字</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="batteryDetailChk">
                        <property name="text">
-                        <string>Change Battery Detail Text</string>
+                        <string>修改电池详情文字</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QLineEdit" name="batteryDetailTxt">
                        <property name="placeholderText">
-                        <string>Battery Detail Text</string>
+                        <string>输入自定义电池详情文字</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="batteryCapacityChk">
                        <property name="text">
-                        <string>Change Battery Icon Capacity</string>
+                        <string>修改电池图标电量</string>
                        </property>
                       </widget>
                      </item>
@@ -3136,7 +3136,7 @@ QComboBox QAbstractItemView::item:hover {
                      <item>
                       <widget class="QCheckBox" name="wifiStrengthChk">
                        <property name="text">
-                        <string>Change Wi-Fi Signal Strength</string>
+                        <string>修改 Wi-Fi 信号强度</string>
                        </property>
                       </widget>
                      </item>
@@ -3164,7 +3164,7 @@ QComboBox QAbstractItemView::item:hover {
                            </size>
                           </property>
                           <property name="text">
-                           <string>0 Bars</string>
+                           <string>0 格</string>
                           </property>
                          </widget>
                         </item>
@@ -3190,21 +3190,21 @@ QComboBox QAbstractItemView::item:hover {
                      <item>
                       <widget class="QCheckBox" name="numericWifiChk">
                        <property name="text">
-                        <string>Show Numeric Wi-Fi Strength</string>
+                        <string>以数字形式显示 Wi-Fi 信号强度</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="numericCellChk">
                        <property name="text">
-                        <string>Show Numeric Cellular Strength</string>
+                        <string>以数字形式显示蜂窝信号强度</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QLabel" name="label_5">
                        <property name="text">
-                        <string>*When set to blank on notched devices, this will display the carrier name.</string>
+                        <string>*在刘海屏/灵动岛设备上留空时，此处将显示运营商名称。</string>
                        </property>
                       </widget>
                      </item>
@@ -3226,84 +3226,84 @@ QComboBox QAbstractItemView::item:hover {
                      <item>
                       <widget class="QCheckBox" name="hideDNDChk">
                        <property name="text">
-                        <string>Hide Do Not Disturb</string>
+                        <string>隐藏勿扰模式图标</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="hideAirplaneChk">
                        <property name="text">
-                        <string>Hide Airplane Mode</string>
+                        <string>隐藏飞行模式图标</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="hideWifiChk">
                        <property name="text">
-                        <string>Hide Wi-Fi^</string>
+                        <string>隐藏 Wi-Fi 图标^</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="hideBatteryChk">
                        <property name="text">
-                        <string>Hide Battery</string>
+                        <string>隐藏电池图标</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="hideBluetoothChk">
                        <property name="text">
-                        <string>Hide Bluetooth</string>
+                        <string>隐藏蓝牙图标</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="hideAlarmChk">
                        <property name="text">
-                        <string>Hide Alarm</string>
+                        <string>隐藏闹钟图标</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="hideLocationChk">
                        <property name="text">
-                        <string>Hide Location</string>
+                        <string>隐藏定位图标</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="hideRotationChk">
                        <property name="text">
-                        <string>Hide Rotation Lock</string>
+                        <string>隐藏竖排方向锁定图标</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="hideAirPlayChk">
                        <property name="text">
-                        <string>Hide AirPlay</string>
+                        <string>隐藏隔空播放 (AirPlay) 图标</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="hideCarPlayChk">
                        <property name="text">
-                        <string>Hide CarPlay</string>
+                        <string>隐藏 CarPlay 车载图标</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QCheckBox" name="hideVPNChk">
                        <property name="text">
-                        <string>Hide VPN</string>
+                        <string>隐藏 VPN 图标</string>
                        </property>
                       </widget>
                      </item>
                      <item>
                       <widget class="QLabel" name="label_12">
                        <property name="text">
-                        <string>^Will also hide cellular data indicator.</string>
+                        <string>^同时也会隐藏蜂窝数据网络图标。</string>
                        </property>
                       </widget>
                      </item>
@@ -3408,14 +3408,14 @@ QComboBox QAbstractItemView::item:hover {
                        </font>
                       </property>
                       <property name="text">
-                       <string>Control Center</string>
+                       <string>控制中心</string>
                       </property>
                      </widget>
                     </item>
                     <item>
                      <widget class="QCheckBox" name="controlCenterEnabledChk">
                       <property name="text">
-                       <string>Modify</string>
+                       <string>启用修改</string>
                       </property>
                      </widget>
                     </item>
@@ -3474,7 +3474,7 @@ QComboBox QAbstractItemView::item:hover {
                  <item>
                   <widget class="QCheckBox" name="hideConferenceModulesChk">
                    <property name="text">
-                    <string>Hide &quot;Video Effects&quot; and &quot;Mic Mode&quot; Modules</string>
+                    <string>隐藏“视频效果”和“麦克风模式”模块</string>
                    </property>
                   </widget>
                  </item>
@@ -3575,14 +3575,14 @@ QComboBox QAbstractItemView::item:hover {
                        </font>
                       </property>
                       <property name="text">
-                       <string>Springboard Options</string>
+                       <string>主屏幕选项</string>
                       </property>
                      </widget>
                     </item>
                     <item>
                      <widget class="QCheckBox" name="springboardOptionsEnabledChk">
                       <property name="text">
-                       <string>Modify</string>
+                       <string>启用修改</string>
                       </property>
                      </widget>
                     </item>
@@ -3647,7 +3647,7 @@ QComboBox QAbstractItemView::item:hover {
                  <item>
                   <widget class="QLabel" name="label_8">
                    <property name="text">
-                    <string>UI Animation Speed</string>
+                    <string>系统界面动画速度</string>
                    </property>
                   </widget>
                  </item>
@@ -3681,7 +3681,7 @@ QComboBox QAbstractItemView::item:hover {
                        </size>
                       </property>
                       <property name="text">
-                       <string>1 (Default)</string>
+                       <string>1（默认）</string>
                       </property>
                      </widget>
                     </item>
@@ -3716,56 +3716,56 @@ QComboBox QAbstractItemView::item:hover {
                  <item>
                   <widget class="QLabel" name="label_13">
                    <property name="text">
-                    <string>Lock Screen Footnote Text</string>
+                    <string>锁屏底部文字</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QLineEdit" name="footnoteTxt">
                    <property name="placeholderText">
-                    <string>Footnote Text</string>
+                    <string>输入锁屏底部自定义文字</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="disableLockRespringChk">
                    <property name="text">
-                    <string>Disable Lock After Respring</string>
+                    <string>注销 (Respring) 后不锁屏</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="disableDimmingChk">
                    <property name="text">
-                    <string>Disable Screen Dimming While Charging</string>
+                    <string>充电时禁止屏幕变暗</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="disableBatteryAlertsChk">
                    <property name="text">
-                    <string>Disable Low Battery Alerts</string>
+                    <string>禁用低电量弹窗提醒</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="disableCrumbChk">
                    <property name="text">
-                    <string>Disable Breadcrumbs</string>
+                    <string>禁用左上角返回上一应用提示</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="enableShutdownSoundChk">
                    <property name="text">
-                    <string>Play Sound on Shutdown</string>
+                    <string>开启关机提示音</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="allowAirDropEveryoneChk">
                    <property name="text">
-                    <string>Permanently Allow Receiving AirDrop from Everyone</string>
+                    <string>永久允许隔空投送接收“所有人”（解除 10 分钟限制）</string>
                    </property>
                   </widget>
                  </item>
@@ -3866,14 +3866,14 @@ QComboBox QAbstractItemView::item:hover {
                        </font>
                       </property>
                       <property name="text">
-                       <string>Internal Options</string>
+                       <string>内部调试选项</string>
                       </property>
                      </widget>
                     </item>
                     <item>
                      <widget class="QCheckBox" name="internalOptionsEnabledChk">
                       <property name="text">
-                       <string>Modify</string>
+                       <string>启用修改</string>
                       </property>
                      </widget>
                     </item>
@@ -3932,98 +3932,98 @@ QComboBox QAbstractItemView::item:hover {
                  <item>
                   <widget class="QCheckBox" name="buildVersionChk">
                    <property name="text">
-                    <string>Show Build Version in Status Bar</string>
+                    <string>在状态栏显示系统内部版本号</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="RTLChk">
                    <property name="text">
-                    <string>Force Right-to-Left Layout</string>
+                    <string>强制从右向左 (RTL) 界面布局</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="metalHUDChk">
                    <property name="text">
-                    <string>Enable Metal HUD Debug</string>
+                    <string>开启 Metal HUD 性能帧率浮窗</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="accessoryChk">
                    <property name="text">
-                    <string>Enable Accessory Developer</string>
+                    <string>开启配件开发者模式</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="iMessageChk">
                    <property name="text">
-                    <string>Enable iMessage Debugging</string>
+                    <string>开启 iMessage 调试模式</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="IDSChk">
                    <property name="text">
-                    <string>Enable Continuity Debugging</string>
+                    <string>开启连续互通 (Continuity) 调试</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="VCChk">
                    <property name="text">
-                    <string>Enable FaceTime Debugging</string>
+                    <string>开启 FaceTime 调试模式</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="appStoreChk">
                    <property name="text">
-                    <string>Enable App Store Debug Gesture</string>
+                    <string>开启 App Store 调试手势</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="notesChk">
                    <property name="text">
-                    <string>Enable Notes Debug Mode</string>
+                    <string>开启备忘录调试模式</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="showTouchesChk">
                    <property name="text">
-                    <string>Show Touches With Debug Info</string>
+                    <string>显示触摸轨迹与调试信息</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="hideRespringChk">
                    <property name="text">
-                    <string>Hide Respring Icon</string>
+                    <string>隐藏注销 (Respring) 菊花图标</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="enableWakeVibrateChk">
                    <property name="text">
-                    <string>Vibrate on Raise-to-Wake</string>
+                    <string>抬起唤醒时震动反馈</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="pasteSoundChk">
                    <property name="text">
-                    <string>Play Sound on Paste</string>
+                    <string>粘贴时播放提示音</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="notifyPastesChk">
                    <property name="text">
-                    <string>Show Notifications for System Pastes</string>
+                    <string>系统粘贴时显示通知提示</string>
                    </property>
                   </widget>
                  </item>
@@ -4124,14 +4124,14 @@ QComboBox QAbstractItemView::item:hover {
                        </font>
                       </property>
                       <property name="text">
-                       <string>Setup Options</string>
+                       <string>系统设置选项</string>
                       </property>
                      </widget>
                     </item>
                     <item>
                      <widget class="QCheckBox" name="setupOptionsEnabledChk">
                       <property name="text">
-                       <string>Modify</string>
+                       <string>启用修改</string>
                       </property>
                      </widget>
                     </item>
@@ -4190,28 +4190,28 @@ QComboBox QAbstractItemView::item:hover {
                  <item>
                   <widget class="QCheckBox" name="skipSetupChk">
                    <property name="text">
-                    <string>Skip Setup (Recommended)</string>
+                    <string>跳过激活设置向导（推荐）</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="disableUpdatesChk">
                    <property name="text">
-                    <string>Disable OTA Updates</string>
+                    <string>屏蔽系统 OTA 更新</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QCheckBox" name="enableSupervisionChk">
                    <property name="text">
-                    <string>Enable Supervision</string>
+                    <string>开启设备监管模式 (Supervision)</string>
                    </property>
                   </widget>
                  </item>
                  <item>
                   <widget class="QLineEdit" name="organizationNameTxt">
                    <property name="placeholderText">
-                    <string>Organization Name</string>
+                    <string>监管机构名称</string>
                    </property>
                   </widget>
                  </item>
@@ -4321,7 +4321,7 @@ QComboBox QAbstractItemView::item:hover {
                           </font>
                          </property>
                          <property name="text">
-                          <string>Apply</string>
+                          <string>应用修改</string>
                          </property>
                         </widget>
                        </item>
@@ -4382,7 +4382,7 @@ QComboBox QAbstractItemView::item:hover {
                  <item>
                   <widget class="QLabel" name="label_6">
                    <property name="text">
-                    <string>Modified Tweaks:</string>
+                    <string>已启用的修改项：</string>
                    </property>
                    <property name="alignment">
                     <set>Qt::AlignCenter</set>
@@ -4392,7 +4392,7 @@ QComboBox QAbstractItemView::item:hover {
                  <item>
                   <widget class="QLabel" name="enabledTweaksLbl">
                    <property name="text">
-                    <string>None</string>
+                    <string>无</string>
                    </property>
                    <property name="alignment">
                     <set>Qt::AlignCenter</set>
@@ -4417,7 +4417,7 @@ QComboBox QAbstractItemView::item:hover {
                     <item>
                      <widget class="QToolButton" name="applyTweaksBtn">
                       <property name="text">
-                       <string>  Apply Changes</string>
+                       <string>  应用修改</string>
                       </property>
                       <property name="icon">
                        <iconset resource="resources.qrc">
@@ -4434,7 +4434,7 @@ QComboBox QAbstractItemView::item:hover {
                  <item>
                   <widget class="QLabel" name="statusLbl">
                    <property name="text">
-                    <string>Ready!</string>
+                    <string>准备就绪！</string>
                    </property>
                    <property name="alignment">
                     <set>Qt::AlignCenter</set>
@@ -4485,14 +4485,14 @@ QComboBox QAbstractItemView::item:hover {
                     <item>
                      <widget class="QToolButton" name="removeTweaksBtn">
                       <property name="text">
-                       <string>Remove All Tweaks</string>
+                       <string>移除所有修改</string>
                       </property>
                      </widget>
                     </item>
                     <item>
                      <widget class="QToolButton" name="deepCleanBtn">
                       <property name="text">
-                       <string>Deep Clean</string>
+                       <string>深度清理</string>
                       </property>
                      </widget>
                     </item>
