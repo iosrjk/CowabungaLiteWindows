@@ -27,27 +27,31 @@ jobs:
           host: 'windows'
           target: 'desktop'
           arch: 'win64_mingw'
-          dir: '${{ runner.temp }}/Qt'
+          dir: '${{ runner.temp }}/qt-install'
           tools: 'tools_mingw90,qt.tools.win64_mingw900'
 
-      - name: 配置 Qt6 与 MinGW 环境变量
+      - name: 自动定位 Qt6 与 MinGW 路径
         shell: pwsh
         run: |
-          $qtRoot = "${{ runner.temp }}\Qt"
-          $qtPrefix = Join-Path $qtRoot "6.6.3\mingw_64"
-          $qtBin = Join-Path $qtPrefix "bin"
-
-          if (!(Test-Path $qtBin)) {
-            Write-Error "未找到 Qt6 bin 目录: $qtBin"
+          $searchRoot = "${{ runner.temp }}\qt-install"
+          $windeploy = Get-ChildItem -Path $searchRoot -Recurse -Filter "windeployqt.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (!$windeploy) {
+            Write-Host "目录结构预览:"
+            Get-ChildItem -Path $searchRoot -Depth 3 -ErrorAction SilentlyContinue | Format-Table FullName
+            Write-Error "未在 $searchRoot 中找到 windeployqt.exe"
             exit 1
           }
+          $qtBin = $windeploy.DirectoryName
+          $qtPrefix = Split-Path $qtBin -Parent
 
-          $mingwDir = Get-ChildItem -Path (Join-Path $qtRoot "Tools") -Directory -Filter "mingw*" -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (!$mingwDir) {
-            Write-Error "未找到 MinGW 工具链目录: $qtRoot\Tools"
+          $gpp = Get-ChildItem -Path $searchRoot -Recurse -Filter "g++.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (!$gpp) {
+            Write-Host "目录结构预览:"
+            Get-ChildItem -Path $searchRoot -Depth 3 -ErrorAction SilentlyContinue | Format-Table FullName
+            Write-Error "未在 $searchRoot 中找到 g++.exe"
             exit 1
           }
-          $mingwBin = Join-Path $mingwDir.FullName "bin"
+          $mingwBin = $gpp.DirectoryName
 
           Write-Host "Qt Prefix: $qtPrefix"
           Write-Host "Qt Bin:    $qtBin"
@@ -55,24 +59,32 @@ jobs:
 
           Add-Content -Path $env:GITHUB_PATH -Value $qtBin
           Add-Content -Path $env:GITHUB_PATH -Value $mingwBin
-          Add-Content -Path $env:GITHUB_ENV -Value "QT_PREFIX=$qtPrefix"
+          Add-Content -Path $env:GITHUB_ENV -Value "QT_PREFIX=$($qtPrefix -replace '\\', '/')"
+          Add-Content -Path $env:GITHUB_ENV -Value "QT_BIN=$qtBin"
+          Add-Content -Path $env:GITHUB_ENV -Value "MINGW_BIN=$($mingwBin -replace '\\', '/')"
 
       - name: 补全 libimobiledevice 依赖 DLL 和 EXE
         shell: pwsh
         run: |
           if (!(Test-Path "dll\libimobiledevice-1.0.dll")) {
-            Write-Host "仓库中缺少 dll/libimobiledevice-1.0.dll，正在从官方 1.0.2 Release 自动提取依赖..."
+            Write-Host "仓库中缺少 dll/libimobiledevice-1.0.dll，正在从官方最新 Release 自动提取依赖..."
             $headers = @{ "User-Agent" = "GitHub-Actions" }
-            $release = Invoke-RestMethod -Uri "https://api.github.com/repos/Avangelista/CowabungaLiteWindows/releases/tags/1.0.2" -Headers $headers
+            $release = Invoke-RestMethod -Uri "https://api.github.com/repos/Avangelista/CowabungaLiteWindows/releases/latest" -Headers $headers
             $asset = $release.assets | Where-Object { $_.name -like "*.zip" } | Select-Object -First 1
             if (!$asset) {
-              Write-Error "无法在官方 1.0.2 Release 中找到 zip 资源"
+              Write-Error "无法在官方最新 Release 中找到 zip 资源"
               exit 1
             }
             Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "official_release.zip"
             Expand-Archive -Path "official_release.zip" -DestinationPath "official_release" -Force
+            $targetDll = Get-ChildItem -Path "official_release" -Recurse -Filter "libimobiledevice-1.0.dll" | Select-Object -First 1
+            if (!$targetDll) {
+              Write-Error "解压后的官方包中未找到 libimobiledevice-1.0.dll"
+              exit 1
+            }
+            $releaseDir = $targetDll.DirectoryName
             New-Item -ItemType Directory -Force -Path "dll", "exe" | Out-Null
-            Get-ChildItem -Path "official_release" -Recurse -Filter "*.dll" | Where-Object {
+            Get-ChildItem -Path $releaseDir -Filter "*.dll" | Where-Object {
               $_.Name -notlike "Qt6*" -and
               $_.Name -notlike "libgcc*" -and
               $_.Name -notlike "libstdc++*" -and
@@ -80,7 +92,7 @@ jobs:
               $_.Name -notlike "D3Dcompiler*" -and
               $_.Name -notlike "opengl32sw*"
             } | Copy-Item -Destination "dll\" -Force
-            Get-ChildItem -Path "official_release" -Recurse -Filter "*.exe" | Where-Object {
+            Get-ChildItem -Path $releaseDir -Filter "*.exe" | Where-Object {
               $_.Name -ne "CowabungaLite.exe"
             } | Copy-Item -Destination "exe\" -Force
             Remove-Item -Path "official_release.zip", "official_release" -Recurse -Force
@@ -92,7 +104,7 @@ jobs:
       - name: 配置 CMake
         shell: pwsh
         run: |
-          cmake -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_PREFIX_PATH="$env:QT_PREFIX"
+          cmake -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER="$env:MINGW_BIN/gcc.exe" -DCMAKE_CXX_COMPILER="$env:MINGW_BIN/g++.exe" -DCMAKE_PREFIX_PATH="$env:QT_PREFIX"
 
       - name: 编译项目
         shell: pwsh
@@ -116,7 +128,14 @@ jobs:
             }
           }
           # 自动补全 Qt6 及 MinGW 运行库
-          windeployqt --release --no-translations dist\CowabungaLite.exe
+          & "$env:QT_BIN\windeployqt.exe" --release --no-translations dist\CowabungaLite.exe
+          # 确保 MinGW 核心运行库存在
+          foreach ($rt in @("libgcc_s_seh-1.dll", "libstdc++-6.dll", "libwinpthread-1.dll")) {
+            $rtPath = Join-Path ($env:MINGW_BIN -replace '/', '\') $rt
+            if ((Test-Path $rtPath) -and !(Test-Path "dist\$rt")) {
+              Copy-Item $rtPath -Destination "dist\" -Force
+            }
+          }
           # 压缩为成品 zip
           Compress-Archive -Path "dist\*" -DestinationPath "CowabungaLite-Windows-CN.zip" -Force
 
